@@ -31,3 +31,8 @@ desktop.ini
 # Temporary files
 *.tmp
 *.bak
+
+# Local testing files
+sample_digit.png
+temp_digit.png
+test_prediction.py

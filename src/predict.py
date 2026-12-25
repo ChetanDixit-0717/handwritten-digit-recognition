@@ -29,13 +29,19 @@ def preprocess_image(image_path):
     return image_array
 
 def predict_digit(image_path):
-    """Predict the handwritten digit."""
+    """Predict the handwritten digit and return class probabilities."""
 
     processed_image = preprocess_image(image_path)
 
-    predictions = model.predict(processed_image, verbose=0)
+    predictions = model.predict(processed_image, verbose=0)[0]
 
     predicted_digit = int(np.argmax(predictions))
-    confidence = float(np.max(predictions)) * 100
+    confidence = float(predictions[predicted_digit]) * 100
 
-    return predicted_digit, confidence
+    # Probability distribution for all 10 digits
+    probabilities = {
+        digit: float(probability) * 100
+        for digit, probability in enumerate(predictions)
+    }
+
+    return predicted_digit, confidence, probabilities
